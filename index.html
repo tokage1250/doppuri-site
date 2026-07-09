@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>【重要】アカウント一時停止の警告</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f4f4f4; text-align: center; padding: 50px; }
+        .container { background: white; border: 1px solid #ddd; padding: 40px; border-radius: 8px; max-width: 400px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #d9534f; margin-bottom: 20px; }
+        p { color: #333; line-height: 1.6; }
+        .btn { background: #d9534f; color: white; padding: 15px 30px; border: none; cursor: pointer; font-weight: bold; margin-top: 20px; width: 100%; border-radius: 4px; }
+        .btn:hover { background: #c9302c; }
+    </style>
+</head>
+<body>
+    <div class="container" id="content">
+        <h2>⚠️ アカウント制限のお知らせ</h2>
+        <p>工藤 波音様への通話料未払いが発生しております。<br><br>
+        24時間以内に事務手数料<strong>2,000円</strong>をお支払いいただけない場合、アカウントは自動的に凍結されます。</p>
+        <button class="btn" onclick="surprised()">支払い手続きへ進む</button>
+    </div>
+
+    <script>
+        function surprised() {
+            document.getElementById('content').innerHTML = 
+                '<h2 style="color:green;">ドッキリ大成功！</h2>' +
+                '<p>引っかかりましたね！笑<br>もちろん架空の請求です。<br>このドッキリをあなたに仕掛けました。</p>' +
+                '<button class="btn" onclick="location.reload()">元に戻す</button>';
+        }
+    </script>
+</body>
+</html>
