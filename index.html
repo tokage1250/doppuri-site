@@ -4,14 +4,56 @@
     <meta charset="UTF-8">
     <title>【重要】アカウント制限のお知らせ</title>
     <style>
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f4f4f4; text-align: center; padding: 50px; }
-        .container { background: white; border: 1px solid #ddd; padding: 40px; border-radius: 8px; max-width: 400px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #0a0a0a; text-align: center; padding: 0; margin: 0; overflow: hidden; height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; }
+        
+        /* カオスな背景レイヤー */
+        .main-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(135deg, rgba(25,25,25,1) 0%, rgba(5,5,5,1) 100%);
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* グリッチ背景エフェクト */
+        .glitch-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                linear-gradient(90deg, #111 50%, transparent 50%),
+                linear-gradient(rgba(20,20,20,0.5) 0.5px, transparent 0.5px);
+            background-size: 4px 100%, 100% 2px;
+            animation: glitch-pattern 0.5s linear infinite;
+            opacity: 0.2;
+        }
+
+        @keyframes glitch-pattern {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 10px 0, 0 10px; }
+        }
+
+        /* 動く絵 (アイコン) */
+        .moving-element {
+            position: absolute;
+            font-size: 2em;
+            color: rgba(217, 83, 79, 0.4); /* 暗い赤で不気味に */
+            user-select: none;
+            filter: blur(1px);
+        }
+
+        /* フィッシング風UIコンテナ */
+        .container { background: white; border: 1px solid #ddd; padding: 40px; border-radius: 8px; max-width: 400px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; z-index: 10; }
         h2 { color: #d9534f; margin-bottom: 20px; }
         input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
         .btn { background: #d9534f; color: white; padding: 15px 30px; border: none; cursor: pointer; font-weight: bold; margin-top: 20px; width: 100%; border-radius: 4px; }
     </style>
 </head>
 <body>
+    <div class="main-wrapper">
+        <div class="glitch-layer"></div>
+        <!-- 動く絵の要素 (ここに自動的に追加されます) -->
+    </div>
+
     <div class="container" id="content">
         <h2>⚠️ アカウント制限のお知らせ</h2>
         <p>通話料未払いによりアカウントが制限されています。<br>事務手数料を入力して決済を完了してください。</p>
@@ -20,12 +62,39 @@
     </div>
 
     <script>
+        // 動く絵の生成
+        function createElements() {
+            const container = document.querySelector('.main-wrapper');
+            const icons = ['▲', '🌀', '⚠', '🔥', '💀', '✕', '01']; // 不気味な記号
+            for (let i = 0; i < 50; i++) {
+                const element = document.createElement('div');
+                element.className = 'moving-element';
+                element.textContent = icons[Math.floor(Math.random() * icons.length)];
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.top = Math.random() * 100 + 'vh';
+                
+                // 各要素にランダムな動きのCSSを適用
+                element.style.animation = `
+                    move-${i % 4} ${Math.random() * 5 + 2}s linear infinite, 
+                    fade-${i % 2} ${Math.random() * 2 + 1}s ease-in-out infinite,
+                    hue-${i % 3} ${Math.random() * 3 + 1}s ease-in-out infinite`;
+                container.appendChild(element);
+            }
+        }
+        createElements();
+
+        // 決済処理（YouTube動画へ遷移）
         function processPayment() {
             const amount = document.getElementById('amount').value;
             if(amount) {
-                // ボタンが押されたら画面の中身をYouTubeの自動再生動画（autoplay=1）に書き換える
-                document.getElementById('content').innerHTML = 
-                    '<iframe width="100%" height="315" src="https://www.youtube.com/embed/Iv4x0TC-1Qg?autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+                // 画面全体をYouTube動画（autoplay=1）に書き換える
+                document.body.innerHTML = 
+                    '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/Iv4x0TC-1Qg?autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+                // iframeのスタイルを調整して全画面表示にする
+                document.querySelector('iframe').style.position = 'fixed';
+                document.querySelector('iframe').style.top = '0';
+                document.querySelector('iframe').style.left = '0';
+                document.querySelector('iframe').style.zIndex = '9999';
             } else {
                 alert("金額を入力してください");
             }
