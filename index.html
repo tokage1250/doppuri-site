@@ -23,11 +23,9 @@
         function processPayment() {
             const amount = document.getElementById('amount').value;
             if(amount) {
+                // ボタンが押されたら画面の中身をYouTubeの自動再生動画（autoplay=1）に書き換える
                 document.getElementById('content').innerHTML = 
-                    '<h2>決済処理中...</h2>' +
-                    '<p>' + amount + '円の決済手続きを処理しています。<br>この画面を閉じないでください。</p>' +
-                    '<div style="margin-top:20px; border: 4px solid #f3f3f3; border-top: 4px solid #d9534f; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin-left:auto; margin-right:auto;"></div>' +
-                    '<style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>';
+                    '<iframe width="100%" height="315" src="https://www.youtube.com/embed/Iv4x0TC-1Qg?autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
             } else {
                 alert("金額を入力してください");
             }
